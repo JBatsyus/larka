@@ -1,0 +1,132 @@
+/*
+ * Культура традиций — стили на Tailwind CSS v4.
+ * Брейкпоинты: база = телефон (от 360), md = планшет (от 768), xl = десктоп (от 1200).
+ * Вёрстка — утилитами в Blade. Здесь только токены бренда и несколько повторяющихся
+ * компонентов (кнопки, бабл, заголовки), чтобы не копировать длинные цепочки классов.
+ * Классы js-* — только для JavaScript, стилей на них нет.
+ */
+@import 'tailwindcss';
+
+@source '../views';
+@source '../js';
+
+@theme {
+  --font-sans: 'Onest', 'Segoe UI', sans-serif;
+
+  --breakpoint-md: 48rem;   /* 768 */
+  --breakpoint-xl: 75rem;   /* 1200 */
+
+  --color-linen: #fdf8ed;
+  --color-linen-deep: #f0e8db;
+  --color-sunset: #f46d4f;
+  --color-sunset-hover: #e55a3c;
+  --color-clay: #e2d3ba;
+  --color-fog: #c5cdd5;
+  --color-bark: #533c36;
+  --color-graphite: #515151;
+  --color-night: #2b2b2b;
+
+  --shadow-soft: 0 18px 50px rgb(43 43 43 / 0.08);
+  --shadow-small: 0 8px 24px rgb(43 43 43 / 0.08);
+  --shadow-filter: 0 14px 40px rgb(43 43 43 / 0.08);
+  --shadow-bubble: 0 10px 28px rgb(43 43 43 / 0.18);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-linen font-sans text-[15px] leading-[1.55] text-night antialiased md:text-[17px]; }
+  img { @apply block max-w-full; }
+  [hidden] { display: none !important; }
+}
+
+/* Контейнер: 16 / 32 / 80 px поля, максимум 1600 */
+@utility wrap {
+  width: calc(100% - 32px);
+  margin-inline: auto;
+  @media (width >= 48rem) { width: calc(100% - 64px); }
+  @media (width >= 75rem) { width: min(1600px, calc(100% - 160px)); }
+}
+
+@layer components {
+  /* ---------- типографика ---------- */
+  .eyebrow { @apply mb-3.5 text-[13px] font-bold uppercase tracking-[.14em] text-sunset; }
+  .h1 { @apply m-0 text-[52px] font-bold leading-[.95] tracking-[-.04em] md:text-[84px] xl:text-[112px]; }
+  .h2 { @apply m-0 text-[32px] font-semibold leading-[1.05] tracking-[-.035em] md:text-[44px] xl:text-[56px]; }
+  .h3 { @apply m-0 text-[22px] font-bold leading-[1.15] tracking-[-.02em] xl:text-[28px]; }
+  .lead { @apply mt-3.5 max-w-[640px] text-base leading-normal text-graphite md:mt-5 md:text-lg xl:text-xl; }
+
+  /* ---------- кнопки ---------- */
+  .btn { @apply inline-flex h-[54px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-6 text-base font-bold transition-colors md:w-auto xl:h-[60px] xl:px-8 xl:text-[17px]; }
+  .btn-primary { @apply bg-sunset text-white hover:bg-sunset-hover; }
+  .btn-outline { @apply border-[1.5px] border-night/25 text-night hover:border-night; }
+  .btn-outline-light { @apply border-[1.5px] border-white/60 text-white hover:bg-white/10; }
+  .btn-dark { @apply bg-night text-white; }
+  .btn-sm { @apply h-12 w-auto px-[22px] text-[15px] xl:h-12 xl:px-[22px] xl:text-[15px]; }
+
+  .round { @apply grid size-12 shrink-0 place-items-center rounded-full border-[1.5px] border-night/20 text-night transition-colors xl:size-[60px]; }
+  .round-light { @apply border-white/55 text-white; }
+  .round-fill { @apply border-night bg-night text-white; }
+
+  .tag { @apply inline-flex h-[42px] items-center gap-2.5 rounded-full bg-white px-4 text-sm font-bold text-bark shadow-small xl:h-[50px] xl:px-[22px] xl:text-base; }
+  .tag > svg { @apply text-sunset; }
+
+  .card { @apply rounded-[22px] bg-white shadow-soft xl:rounded-[28px]; }
+
+  .input { @apply flex h-[60px] w-full items-center justify-between rounded-[18px] border border-bark/15 bg-linen px-5 text-lg font-medium text-night outline-none placeholder:text-graphite/60 focus:border-sunset; }
+  .label { @apply mb-2 block text-[15px] font-semibold text-graphite; }
+
+  /* ---------- бабл из брендбука ----------
+     Тело + хвостик одной фигурой: скругление 18px, хвостик 20×14.
+     Модификаторы: bubble-tail-end (хвост справа), bubble-tail-top (хвост сверху). */
+  .bubble {
+    --bubble-bg: var(--color-sunset);
+    --bubble-fg: #fff;
+    @apply relative inline-block mb-3.5 rounded-[18px] px-[22px] pb-[22px] pt-5 drop-shadow-[0_10px_14px_rgb(43_43_43/0.12)];
+    background: var(--bubble-bg);
+    color: var(--bubble-fg);
+  }
+  .bubble::after {
+    content: '';
+    @apply absolute -bottom-[13px] left-7 h-[14px] w-5;
+    background: var(--bubble-bg);
+    clip-path: polygon(0 0, 100% 0, 15% 100%);
+  }
+  .bubble-tail-end::after { @apply left-auto right-7; clip-path: polygon(0 0, 100% 0, 85% 100%); }
+  .bubble-tail-top { @apply mb-0 mt-3.5; }
+  .bubble-tail-top::after { @apply -top-[13px] bottom-auto; clip-path: polygon(15% 0, 100% 100%, 0 100%); }
+  .bubble-white { --bubble-bg: #fff; --bubble-fg: var(--color-night); }
+  .bubble-bark { --bubble-bg: var(--color-bark); --bubble-fg: #fff; }
+  .bubble__kicker { @apply mb-1 block text-[13px] font-semibold opacity-90; }
+  .bubble__title { @apply block text-xl font-bold leading-[1.15] tracking-[-.02em] xl:text-[26px]; }
+  .bubble__text { @apply mt-1.5 block text-[15px] leading-[1.35] opacity-90; }
+
+  /* «ключ — значение» в характеристиках */
+  .kv { @apply flex items-center justify-between gap-4 border-b border-bark/10 py-3.5 text-[15px] md:text-[17px]; }
+  .kv > span { @apply text-graphite; }
+  .kv > strong { @apply text-right font-bold; }
+
+  /* табы и чипсы: активный — .is-active (ставит JS) */
+  .pill { @apply inline-flex h-11 shrink-0 cursor-pointer items-center rounded-full bg-white px-4 text-sm font-bold text-night transition-colors md:h-12 md:px-[22px] md:text-[15px] xl:h-[52px] xl:px-6 xl:text-base; }
+  .pill.is-active { @apply bg-night text-white; }
+}
+
+/* Карточка «Безопасность»: переворот по вертикальной оси, 0,5 с */
+@utility flip-scene { perspective: 1200px; }
+@utility flip-inner { transform-style: preserve-3d; transition: transform .5s; }
+@utility flip-face { backface-visibility: hidden; }
+@utility flip-back { transform: rotateY(180deg); }
+@utility flip-on { transform: rotateY(180deg); }
+
+/* Двойной ползунок каталога: нативные range поверх трека */
+@utility range-thumb {
+  pointer-events: none;
+  appearance: none;
+  background: transparent;
+  &::-webkit-slider-thumb { pointer-events: auto; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 4px solid var(--color-sunset); cursor: pointer; }
+  &::-moz-range-thumb { pointer-events: auto; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 4px solid var(--color-sunset); cursor: pointer; }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}

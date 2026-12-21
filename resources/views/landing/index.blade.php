@@ -1,0 +1,17 @@
+@extends('layouts.app', ['onHero' => true])
+
+@section('content')
+    @include('landing.hero')
+    @include('landing.about')
+    @include('landing.architecture')
+    @include('landing.infrastructure')
+    @include('landing.yard')
+    @include('landing.roof')
+    @include('landing.parking')
+    @include('landing.advantages')
+    @include('landing.genplan')
+    @include('landing.plans')
+    @include('landing.calculator')
+    @include('landing.developer')
+    @include('landing.contacts')
+@endsection
